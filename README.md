@@ -56,7 +56,7 @@ make
 ## Usage
 
 ```bash
-./puente <configuration_file >
+./puente <configuration_file>
 ```
 
 **Example:**
@@ -121,8 +121,9 @@ In all modes, if the first vehicle waiting to cross the bridge is an ambulance, 
 | East Generator        | `Generador_Hilo`     | 1              |
 | West Generator        | `Generador_Hilo`     | 1              |
 | Vehicle               | `Vehiculo_Hilo`      | 1 per vehicle  |
-| Traffic Light (Mode 2)| `Semaforo_Hilo`      | 1            |
+| Traffic Light (Mode 2)| `Semaforo_Hilo`      | 1              |
 | Officer (Mode 3)      | `Oficial_Hilo`       | 1              |
+
 Vehicle threads are created as `detached` and freed upon completion of their crossing.
 
 ---
