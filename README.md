@@ -1,42 +1,42 @@
-# Proyecto 1: Simulación del Puente Estrecho
+# Project 1: Narrow Bridge Simulation
 
-**Autor:** Ma Laura Sánchez Hernández  
-**Fecha:** Marzo 2026
-
----
-
-## Descripción
-
-Simulación del problema del **Puente Estrecho** usando hilos POSIX (`pthreads`).
-
-Estado actual del proyecto:
-- Simulación por tiempo configurable con cierre ordenado (se dejan terminar cruces pendientes).
-- Tres modos de control: Carnage, Semáforos y Oficial de Tránsito.
-- Llegadas por distribución exponencial por sentido.
-- Velocidad aleatoria por sentido.
-- Cruce modelado por tiempo (longitud/velocidad).
+**Author:** Ma Laura Sánchez Hernández  
+**Date:** March 2026
 
 ---
 
-## Estructura del Proyecto
+## Description
+
+Simulation of the **Narrow Bridge** problem using POSIX threads (`pthreads`).
+
+Current project status:
+- Simulation with configurable time and orderly shutdown (pending crossings are allowed to complete).
+- Three control modes: Carnage, Traffic Lights, and Traffic Officer.
+- Arrivals by exponential distribution per direction.
+- Random speed per direction.
+- Crossing modeled by time (length/speed).
+
+---
+
+## Project Structure
 
 ```
 proyecto1/
-├── main.c                   # Programa principal
-├── config.c / config.h      # Lectura del archivo de configuración
-├── bridge.c / bridge.h      # Estado del puente y sincronización lógica
-├── vehicle.c / vehicle.h    # Hilos de vehículos y generadores
-├── traffic_controller.c     # Modos semáforo y oficial de tránsito
+├── main.c                   # Main program
+├── config.c / config.h      # Configuration file reading
+├── bridge.c / bridge.h      # Bridge state and synchronization logic
+├── vehicle.c / vehicle.h    # Vehicle threads and generators
+├── traffic_controller.c     # Traffic light and traffic officer modes
 ├── traffic_controller.h     
-├── sim_time.c / sim_time.h  # Tiempo relativo y logging sincronizado
-├── bridge.conf              # Archivo de configuración de ejemplo
-├── Makefile                 # Sistema de compilación
-└── README.md                # Este archivo
+├── sim_time.c / sim_time.h  # Relative time and synchronized logging
+├── bridge.conf              # Example configuration file
+├── Makefile                 # Build system
+└── README.md                # This file
 ```
 
 ---
 
-## Instalación de Dependencias
+## Dependency Installation
 
 ```bash
 sudo apt-get install gcc make
@@ -44,7 +44,7 @@ sudo apt-get install gcc make
 
 ---
 
-## Compilación
+## Compilation
 
 ```bash
 cd proyecto1/
@@ -53,13 +53,13 @@ make
 
 ---
 
-## Uso
+## Usage
 
 ```bash
-./puente <archivo_configuracion>
+./puente <configuration_file >
 ```
 
-**Ejemplo:**
+**Example:**
 
 ```bash
 ./puente bridge.conf
@@ -67,96 +67,96 @@ make
 
 ---
 
-## Archivo de Configuración
+## Configuration File
 
-El programa lee todos sus parámetros de un archivo de texto con el formato `clave = valor`. 
+The program reads all its parameters from a text file with the format `key = value`.
 
-| Parámetro | Descripción | Ejemplo |
+| Parameter | Description | Example |
 |---|---|---|
-| `modo` | 1 = Carnage, 2 = Semáforos, 3 = Oficial | `1` |
-| `longitud_puente` | Longitud del puente (m) | `25.0` |
-| `duracion_simulacion` | Duración total (s) | `15.0` |
-| `este_media_llegada` | Media exponencial de llegadas Este (s) | `2.5` |
-| `oeste_media_llegada` | Media exponencial de llegadas Oeste (s) | `2.0` |
-| `este_velocidad_min` | Velocidad mínima Este (m/s) | `8.0` |
-| `este_velocidad_max` | Velocidad máxima Este (m/s) | `15.0` |
-| `oeste_velocidad_min` | Velocidad mínima Oeste (m/s) | `8.0` |
-| `oeste_velocidad_max` | Velocidad máxima Oeste (m/s) | `18.0` |
-| `este_velocidad_promedio` | Velocidad promedio objetivo Este (m/s) | `12.0` |
-| `oeste_velocidad_promedio` | Velocidad promedio objetivo Oeste (m/s) | `12.0` |
-| `porcentaje_ambulancia_este` | % de ambulancias en llegadas del Este | `15.0` |
-| `porcentaje_ambulancia_oeste` | % de ambulancias en llegadas del Oeste | `10.0` |
-| `tiempo_verde_este` | Verde para flujo Este ~> Oeste (Modo 2) | `5.0` |
-| `tiempo_verde_oeste` | Verde para flujo Oeste ~> Este (Modo 2) | `4.0` |
-| `k1_oeste` | Cupo para Oeste ~> Este (Modo 3) | `2` |
-| `k2_este` | Cupo para Este ~> Oeste (Modo 3) | `3` |
+| `modo` | 1 = Carnage, 2 = Traffic Lights, 3 = Officer | `1` |
+| `longitud_puente` | Bridge length (m) | `25.0` |
+| `duracion_simulacion` | Total duration (s) | `15.0` |
+| `este_media_llegada` | Exponential mean of East arrivals (s) | `2.5` |
+| `oeste_media_llegada` | Exponential mean of West arrivals (s) | `2.0` |
+| `este_velocidad_min` | Minimum speed East (m/s) | `8.0` |
+| `este_velocidad_max` | Maximum speed East (m/s) | `15.0` |
+| `oeste_velocidad_min` | Minimum speed West (m/s) | `8.0` |
+| `oeste_velocidad_max` | Maximum speed West (m/s) | `18.0` |
+| `este_velocidad_promedio` | Target average speed East (m/s) | `12.0` |
+| `oeste_velocidad_promedio` | Target average speed West (m/s) | `12.0` |
+| `porcentaje_ambulancia_este` | % of ambulances in East arrivals | `15.0` |
+| `porcentaje_ambulancia_oeste` | % of ambulances in West arrivals | `10.0` |
+| `tiempo_verde_este` | Green light for East → West flow (Mode 2) | `5.0` |
+| `tiempo_verde_oeste` | Green light for West → East flow (Mode 2) | `4.0` |
+| `k1_oeste` | Quota for West → East (Mode 3) | `2` |
+| `k2_este` | Quota for East → West (Mode 3) | `3` |
 
 ---
 
-## Modos de Administración
+## Administration Modes
 
-### Modo 1 – Carnage
-El primer vehículo en llegar entra si el puente está vacío. Si ya hay autos en su mismo sentido, también puede entrar. El sentido opuesto espera.
+### Mode 1 – Carnage
+The first vehicle to arrive enters if the bridge is empty. If there are already vehicles in the same direction, it can also enter. The opposite direction waits.
 
-### Modo 2 – Semáforos
-Un hilo controlador alterna la luz verde con tiempos independientes por sentido (`tiempo_verde_este` y `tiempo_verde_oeste`).
-Si detecta una ambulancia al frente de la cola en rojo, solicita cambio anticipado y drena el flujo actual antes del cambio efectivo.
+### Mode 2 – Traffic Lights
+A controller thread alternates the green light with independent times per direction (`tiempo_verde_este` and `tiempo_verde_oeste`).
+If it detects an ambulance at the front of the queue on red, it requests an early change and drains the current flow before the change takes effect.
 
-### Modo 3 – Oficial de Tránsito
-Un hilo oficial permite pasar una cantidad fija de vehículos por sentido (`k1_oeste` y `k2_este`) antes de cambiar.
-El oficial cambia de sentido cuando:
-- Se agota el cupo del sentido activo,
-- No hay vehículos esperando en el sentido activo y no hay carro en el puente, pero sí hay carros esperando en el sentido opuesto,
-- Hay una ambulancia al frente de la cola opuesta.
+### Mode 3 – Traffic Officer
+An officer thread allows a fixed number of vehicles per direction (`k1_oeste` and `k2_este`) to pass before changing.
+The officer changes direction when:
+- The quota for the active direction is exhausted,
+- There are no vehicles waiting in the active direction and no vehicles on the bridge, but there are vehicles waiting in the opposite direction,
+- There is an ambulance at the front of the opposite queue.
 
-### Prioridad de Ambulancias (todos los modos)
-En todos los modos, si el primer vehı́culo que espera por el puente es una ambulancia se le dará prioridad de paso lo antes posible.
+### Ambulance Priority (all modes)
+In all modes, if the first vehicle waiting to cross the bridge is an ambulance, it will be given priority passage as soon as possible.
 
 ---
 
-## Diseño de Hilos
+## Thread Design
 
-| Hilo                  | Función              | Cantidad       |
+| Thread                | Function             | Quantity       |
 |-----------------------|----------------------|----------------|
-| Generador Este        | `Generador_Hilo`     | 1              |
-| Generador Oeste       | `Generador_Hilo`     | 1              |
-| Vehículo              | `Vehiculo_Hilo`      | 1 por vehículo |
-| Semáforo (Modo 2)     | `Semaforo_Hilo`      | 1              |
-| Oficial (Modo 3)      | `Oficial_Hilo`       | 1              |
-
-Los hilos de vehículos se crean como `detached` y se liberan al terminar su cruce.
+| East Generator        | `Generador_Hilo`     | 1              |
+| West Generator        | `Generador_Hilo`     | 1              |
+| Vehicle               | `Vehiculo_Hilo`      | 1 per vehicle  |
+| Traffic Light (Mode 2)| `Semaforo_Hilo`      | 1            |
+| Officer (Mode 3)      | `Oficial_Hilo`       | 1              |
+Vehicle threads are created as `detached` and freed upon completion of their crossing.
 
 ---
 
-## Sincronización
+## Synchronization
 
-- `pthread_mutex_t mutex` — protege todo el estado compartido del puente.
-- `pthread_cond_t cond_este` — despierta vehículos del lado Este cuando es su turno.
-- `pthread_cond_t cond_oeste` — despierta vehículos del lado Oeste cuando es su turno.
-- `pthread_cond_t cond_controlador` — notifica al controlador (modos 2/3) cuando un vehículo entra o sale del puente.
-- `pthread_cond_t cond_salida_este` y `cond_salida_oeste` — serializan el orden de salida por sentido.
+- `pthread_mutex_t mutex` — protects all shared bridge state.
+- `pthread_cond_t cond_este` — wakes up East-side vehicles when it's their turn.
+- `pthread_cond_t cond_oeste` — wakes up West-side vehicles when it's their turn.
+- `pthread_cond_t cond_controlador` — notifies the controller (modes 2/3) when a vehicle enters or exits the bridge.
+- `pthread_cond_t cond_salida_este` and `cond_salida_oeste` — serialize exit order per direction.
 
-## Salida y Resultados
+## Output and Results
 
-- Cada evento se imprime con tiempo relativo de simulación (`[t=...s]`).
-- Los mensajes se emiten en español e inglés.
-- Al finalizar el tiempo configurado, se detienen nuevas llegadas y se drena el puente antes del cierre.
-- Se imprime un resumen final con total de vehículos cruzados, en puente y en espera por lado.
+- Each event is printed with relative simulation time (`[t=...s]`).
+- Messages are emitted in Spanish and English.
+- When the configured time ends, new arrivals are stopped and the bridge is drained before closure.
+- A final summary is printed with the total number of vehicles crossed, on the bridge, and waiting per side.
 
-## Targets útiles de Makefile
+## Useful Makefile Targets
 
 ```bash
-make                 # compila
-make test            # ejecuta con bridge.conf
-make test_semaforo   # ejecuta forzando modo 2
-make test_oficial    # ejecuta forzando modo 3
-make clean           # limpia archivos compilados
+make                 # compile
+make test            # run with bridge.conf
+make test_semaforo   # run forcing mode 2
+make test_oficial    # run forcing mode 3
+make clean           # clean compiled files
 ```
 
 ---
 
-## Limpieza
+## Cleanup
 
 ```bash
 make clean
 ```
+
